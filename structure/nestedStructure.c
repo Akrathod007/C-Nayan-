@@ -18,6 +18,8 @@ struct Person
         char state[30];
         int pinCode;
     } add;
+
+    
 };
 int main()
 {
