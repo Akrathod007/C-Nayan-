@@ -124,9 +124,36 @@ void delete_student(int id)
     printf("Student deleted\n");
     index--;
 }
+
+int login(){
+    char userName[50],password[50];
+    int attempt = 3;
+
+    while(attempt > 0){
+        printf("Enter a user name : ");
+        gets(userName);
+        printf("Enter a Password : ");
+        gets(password);
+
+        if((strcmp(userName,"admin") == 0) && (strcmp(password,"admin123") == 0)){
+            printf("Login Successfully\n");
+            return 1;
+        }
+        else{
+            attempt--;
+            printf("Attempts Left %d\n",attempt);
+        }
+    }
+    return 0;
+}
 int main()
 {
     int ch, id, ind;
+
+    if(!login()){
+        printf("Login Denied!\n");
+        return 0;
+    }
     while (1)
     {
         printf("1 -> Add Student\n");
