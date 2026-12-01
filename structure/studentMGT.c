@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #define Size 5
 struct Student
 {
@@ -73,9 +74,59 @@ void display_particular_student(struct Student s)
     printf("Marks : %.2f\n", s.marks);
     printf("--------------------------------------\n");
 }
+
+void update_student(int id)
+{
+    int ch, ind;
+    char newName[30];
+    float newMarks;
+
+    ind = searchById(id);
+    if (ind == -1)
+    {
+        printf("Student not exist\n");
+        return;
+    }
+    printf("1 -> Update Name\n");
+    printf("2 -> Update Marks\n");
+    printf("Enter Your Choice : ");
+    scanf("%d", &ch);
+    switch (ch)
+    {
+    case 1:
+        printf("Enter a New Name : ");
+        _flushall();
+        gets(newName);
+        strcpy(s[index].name, newName);
+        break;
+
+    case 2:
+        printf("Enter a New Marks : ");
+        scanf("%f", &newMarks);
+        s[index].marks = newMarks;
+        break;
+    default:
+        printf("Invalid Choice!\n");
+    }
+}
+
+void delete_student(int id)
+{
+    int ind;
+    ind = searchById(id);
+    if (ind == -1)
+    {
+        printf("Student not exist\n");
+        return;
+    }
+
+    s[ind].active = -1;
+    printf("Student deleted\n");
+    index--;
+}
 int main()
 {
-    int ch, id, index;
+    int ch, id, ind;
     while (1)
     {
         printf("1 -> Add Student\n");
@@ -109,15 +160,15 @@ int main()
             printf("Enter a id you want to search : ");
             scanf("%d", &id);
 
-            index = searchById(id);
-            if (index == -1)
+            ind = searchById(id);
+            if (ind == -1)
             {
                 printf("Student not exist\n");
                 // return;
             }
             else
             {
-                display_particular_student(s[index]);
+                display_particular_student(s[ind]);
             }
             break;
         case 4:
@@ -130,10 +181,19 @@ int main()
             printf("sort by name\n");
             break;
         case 7:
-            printf("update student\n");
+            // printf("update student\n");
+            printf("Enter a id you want to update : ");
+            scanf("%d", &id);
+
+            update_student(id);
+
             break;
         case 8:
-            printf("delete student\n");
+            // printf("delete student\n");
+            printf("Enter a id you want to update : ");
+            scanf("%d", &id);
+
+            delete_student(id);
             break;
         }
     }
